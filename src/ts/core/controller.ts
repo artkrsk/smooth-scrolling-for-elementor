@@ -15,7 +15,10 @@ import { syncScrollTrigger } from './scrollTriggerSync'
  * `destroy()` while already initialized/torn down are no-ops rather than
  * queued (no v1 async queue).
  */
-export function createSmoothScrolling(options: TPartialOptions = {}): ISmoothScrolling {
+export function createSmoothScrolling(
+  options: TPartialOptions = {},
+  isEditMode?: () => boolean
+): ISmoothScrolling {
   let currentOptions = resolveOptions(options)
   let lifecycle: AbortController | null = null
   let lenis: Lenis | null = null
@@ -27,7 +30,11 @@ export function createSmoothScrolling(options: TPartialOptions = {}): ISmoothScr
     lenis = createLenis(currentOptions)
     driver = createRafDriver(lenis, currentOptions.prefersGSAPRaf)
     unsyncScrollTrigger = syncScrollTrigger(lenis)
-    removeAnchors = createAnchors(lenis, resolveAnchorsOptions(currentOptions.lenisOptions.anchors))
+    removeAnchors = createAnchors(
+      lenis,
+      resolveAnchorsOptions(currentOptions.lenisOptions.anchors),
+      isEditMode
+    )
     applyDomState(true)
   }
 

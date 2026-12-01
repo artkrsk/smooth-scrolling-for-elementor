@@ -21,7 +21,7 @@ export function createSmoothScrollingApp(args: ISmoothScrollingAppArgs = {}): IS
     if (disposed) {
       return
     }
-    controller = createSmoothScrolling(args.options)
+    controller = createSmoothScrolling(args.options, args.isEditMode)
     controller.init()
     resolveReady(controller)
     resolveGate?.(controller)

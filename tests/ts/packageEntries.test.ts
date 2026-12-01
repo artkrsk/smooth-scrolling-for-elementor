@@ -117,6 +117,12 @@ void accepts; void createSmoothScrolling
       'import.meta.env.DEV': 'false'
     })
     const code = result.outputFiles[0]?.text ?? ''
+    // The editor check is the host's to supply; the root graph reads no Elementor global.
+    const graph = Object.keys(result.metafile.inputs).filter((path) => path !== '<stdin>')
+    expect(
+      graph.filter((path) => readFileSync(path, 'utf8').includes('elementorFrontend'))
+    ).toEqual([])
+    expect(code).not.toContain('elementorFrontend')
     const passive: Record<string, unknown> = {}
     runInNewContext(code, passive)
     expect(passive.Provider).toHaveProperty('createSmoothScrolling')

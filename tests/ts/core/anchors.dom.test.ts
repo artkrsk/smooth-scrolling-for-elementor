@@ -159,7 +159,6 @@ describe('links into Arts Horizontal Scroll panels', () => {
   const foreign = window as Window & {
     artsHorizontalScroll?: { getScrollTop?: (target: Element) => number | null }
     ARTS_HS?: { getScrollTop?: (target: Element) => number | null }
-    elementorFrontend?: { isEditMode?: () => boolean }
   }
 
   /** A panel target HS places at scrollY 1234, and a link to it. */
@@ -182,7 +181,6 @@ describe('links into Arts Horizontal Scroll panels', () => {
   afterEach(() => {
     delete foreign.artsHorizontalScroll
     delete foreign.ARTS_HS
-    delete foreign.elementorFrontend
   })
 
   it('lands the panel through Lenis and takes the click over', () => {
@@ -256,9 +254,8 @@ describe('links into Arts Horizontal Scroll panels', () => {
   })
 
   it('stays out of the Elementor editor preview', () => {
-    remove = createAnchors(lenis as never, anchorsOptions)
+    remove = createAnchors(lenis as never, anchorsOptions, () => true)
     const a = panelLink()
-    foreign.elementorFrontend = { isEditMode: () => true }
 
     const event = cancelableClick(a)
 
