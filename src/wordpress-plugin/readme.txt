@@ -83,6 +83,9 @@ With Barba.js or any other transition library, a theme or a snippet has to do it
 
 == Changelog ==
 
+= 1.0.10 =
+* improved: developers using the library outside WordPress get an engine that no longer looks for Elementor; the plugin now tells it when a page is open in the editor.
+
 = 1.0.9 – November 26, 2026 =
 * added: developers using the library outside WordPress can now pass partial or no options and get the same defaults as the plugin.
 

@@ -11,7 +11,6 @@ type THorizontalScroll = { getScrollTop?: (target: Element) => number | null }
 type TForeignWindow = Window & {
   artsHorizontalScroll?: THorizontalScroll
   ARTS_HS?: THorizontalScroll
-  elementorFrontend?: { isEditMode?: () => boolean }
 }
 
 const isCurrentDocument = (url: URL): boolean =>
@@ -62,9 +61,14 @@ const resolveHashTarget = (hash: string): HTMLElement | null => {
  * native smooth scroll — which a running Lenis animation (wheel inertia,
  * another scrollTo) overwrites on its next frame, so the click looked
  * ignored. Its eligibility rules are mirrored, and it stands down on the
- * prevented click.
+ * prevented click. Whether the page is an editor canvas is the host's call
+ * (`isEditMode`); without one it never is.
  */
-export function createAnchors(lenis: Lenis, anchorsOptions: ScrollToOptions): () => void {
+export function createAnchors(
+  lenis: Lenis,
+  anchorsOptions: ScrollToOptions,
+  isEditMode?: () => boolean
+): () => void {
   const onPanelClick = (event: MouseEvent) => {
     if (
       event.defaultPrevented ||
@@ -78,7 +82,7 @@ export function createAnchors(lenis: Lenis, anchorsOptions: ScrollToOptions): ()
     }
     const foreign = window as TForeignWindow
     // Arts Horizontal Scroll keeps canvas scrolling out of the editor preview.
-    if (foreign.elementorFrontend?.isEditMode?.()) {
+    if (isEditMode?.()) {
       return
     }
     const anchor = findAnchor(event)

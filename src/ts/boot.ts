@@ -8,12 +8,14 @@ const script = document.currentScript as
   | (HTMLScriptElement & { __artsSmoothScrollingSignal?: AbortSignal })
   | null
 const signal = script?.__artsSmoothScrollingSignal ?? existing?.signal
+const elementorWindow = window as { elementorFrontend?: { isEditMode?: () => boolean } }
 
 /** A delayed script must never claim a replacement gate's lifetime. */
 if (!signal?.aborted && (!existing || '__resolveReady' in existing)) {
   const app = createSmoothScrollingApp({
     ...(window.artsSmoothScrollingOptions ? { options: window.artsSmoothScrollingOptions } : {}),
-    ...(signal ? { signal } : {})
+    ...(signal ? { signal } : {}),
+    isEditMode: () => elementorWindow.elementorFrontend?.isEditMode?.() === true
   })
   app.init()
   const releaseAnchors = suppressElementorAnchors()
