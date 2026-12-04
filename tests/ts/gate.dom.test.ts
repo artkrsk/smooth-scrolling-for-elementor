@@ -14,12 +14,10 @@ import { fakeMedia } from './support'
  * to exercise a different window-global starting state per test.
  *
  * The css→js chain is driven by firing the injected link's onload/onerror BY
- * HAND rather than disabling happy-dom's resource loader: a disabled loader
- * with handleDisabledFileLoadingAsSuccess dispatches synchronously during
- * appendChild, which would fire onload before a test gets a chance to assert
- * the "script not yet present" state. Left at its default, happy-dom's real
- * fetch of the fake .test host lands asynchronously — after each test's sync
- * assertions — so only the hand-fired events are ever observed here.
+ * HAND. setup.ts holds every happy-dom fetch pending, so the link never
+ * settles on its own and never reaches the network; a disabled loader would
+ * instead dispatch synchronously during appendChild, before a test gets a
+ * chance to assert the "script not yet present" state.
  */
 
 const GATE_CSS_ID = 'smooth-scrolling-for-elementor-css'
@@ -299,8 +297,8 @@ describe('load()', () => {
     await loadGate()
     expect(injectedLink()).toBeNull()
 
-    // The asset URLs are fake .test hosts (see file docblock) — a real fetch
-    // fails asynchronously after this test's assertions, so swallow it here.
+    // The stylesheet stays pending (see file docblock); afterEach's destroy
+    // rejects this promise, so swallow it here.
     window.artsSmoothScrolling?.load().catch(() => {})
 
     expect(injectedLink()).not.toBeNull()

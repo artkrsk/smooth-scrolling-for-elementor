@@ -1,3 +1,4 @@
+import type { Window as HappyDOMWindow } from 'happy-dom'
 import { vi } from 'vitest'
 
 /**
@@ -10,3 +11,16 @@ import { vi } from 'vitest'
  * production branch in tests by default.
  */
 vi.stubEnv('DEV', false)
+
+/**
+ * DOM suites only: hold every resource fetch forever, so the gate's injected
+ * stylesheet neither reaches the network nor settles on its own; tests fire
+ * its onload/onerror by hand (#47). happy-dom 21 otherwise fires a sync error
+ * inside appendChild. Set here, not in environmentOptions: vitest
+ * structured-clones those to workers, and a function cannot be cloned.
+ */
+if (typeof window !== 'undefined') {
+  const { settings } = (window as unknown as HappyDOMWindow).happyDOM
+  settings.enableCSSFileLoading = true
+  settings.fetch.interceptor = { beforeAsyncRequest: () => new Promise<void>(() => {}) }
+}
