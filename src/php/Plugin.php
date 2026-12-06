@@ -26,6 +26,30 @@ class Plugin {
 	}
 
 	private function __construct() {
+		// A theme answers `arts_smooth_scrolling/plugin_enabled` from its
+		// functions.php, which loads after every plugin, so nothing is wired
+		// before `after_setup_theme`. Every hook below fires later.
+		if ( did_action( 'after_setup_theme' ) ) {
+			$this->init();
+		} else {
+			add_action( 'after_setup_theme', array( $this, 'init' ) );
+		}
+	}
+
+	public function init(): void {
+		/**
+		 * Whether the plugin runs on this site at all. Returning false wires
+		 * nothing, the Elementor preview included: no gate, no `<html>` class,
+		 * no Site Settings tab and no editor bridge. For a theme that runs its
+		 * own smooth scrolling; `arts_smooth_scrolling/enabled` stays the
+		 * per-request switch.
+		 *
+		 * @param bool $enabled
+		 */
+		if ( ! (bool) apply_filters( 'arts_smooth_scrolling/plugin_enabled', true ) ) {
+			return;
+		}
+
 		// Late in the head on purpose: pre-paint needs only "inside <head>"
 		// (nothing paints before body content), and consumers are footer
 		// scripts — so the gate sits after the meta/styles where a loader

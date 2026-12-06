@@ -74,6 +74,14 @@ add_filter( 'arts_smooth_scrolling/enabled', fn( $on ) => $on && ! is_checkout()
 
 Evaluated once per request, before output. A disabled request prints no gate and no globals, and `<html>` still gets `no-smooth-scroll` (via `language_attributes`), so the class contract stays total — to your CSS, a filtered request is a touch device. The Elementor editor preview ignores the filter and always runs, so a live edit in Site Settings has something to react to.
 
+A theme that runs its own smooth scrolling turns the plugin off for the whole site, the editor preview included:
+
+```php
+add_filter( 'arts_smooth_scrolling/plugin_enabled', '__return_false' );
+```
+
+The filter is read once, on `after_setup_theme`: add it from a plugin file or the theme's `functions.php`, not from a later hook. While it returns false the plugin wires nothing: no gate, no globals, no `<html>` class, no Site Settings tab and no editor bridge. The `has-smooth-scroll` / `no-smooth-scroll` classes are then the theme's to set.
+
 `arts/reduced_motion/enabled` (default `true`) decides whether a visitor whose system asks for reduced motion gets native scrolling. While it is on, every comma-separated branch of the `matchMedia` query gets ` and (prefers-reduced-motion: no-preference)` appended (an empty query becomes that condition alone), so the engine is never downloaded for such a visitor, and smoothing stops and starts with the system setting, without a reload. Returning `false` prints the bare query and also turns off Lenis's own reduced-motion handling, so smoothing stays on for everyone:
 
 ```php
