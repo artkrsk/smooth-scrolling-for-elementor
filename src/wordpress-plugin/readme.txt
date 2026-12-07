@@ -4,7 +4,7 @@ Tags: smooth scroll, scrolling, lenis, momentum scrolling, elementor
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0
 GitHub Plugin URI: https://github.com/artkrsk/smooth-scrolling-for-elementor/
@@ -82,6 +82,9 @@ With Barba.js or any other transition library, a theme or a snippet has to do it
 2. Duration, easing, and the disable-on-touch switch.
 
 == Changelog ==
+
+= 1.0.11 – December 7, 2026 =
+* added: themes that ship their own smooth scrolling can now switch the whole plugin off, the Elementor editor preview included, with the arts_smooth_scrolling/plugin_enabled filter.
 
 = 1.0.10 – December 1, 2026 =
 * improved: developers using the library outside WordPress get an engine that no longer looks for Elementor; the plugin now tells it when a page is open in the editor.
