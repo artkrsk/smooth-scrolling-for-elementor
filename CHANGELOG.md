@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.11 – December 7, 2026
+
+* added: themes that ship their own smooth scrolling can now switch the whole plugin off, the Elementor editor preview included, with the arts_smooth_scrolling/plugin_enabled filter.
+
 ## 1.0.10 – December 1, 2026
 
 * improved: developers using the library outside WordPress get an engine that no longer looks for Elementor; the plugin now tells it when a page is open in the editor.
