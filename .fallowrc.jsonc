@@ -19,7 +19,7 @@
   // easing functions its own EASINGS map consumes. Without this they read as
   // unnecessary exports.
   "ignoreExportsUsedInFile": true,
-  "duplicates": {
+  "duplication": {
     // Hide pair-only clones; focus on widespread copy-paste
     // worth refactoring. Lower to 2 to report every duplicate pair.
     "minOccurrences": 3
@@ -34,6 +34,6 @@
     // Structurally inapplicable here: the package is private and never installed
     // with --prod, and it declares no runtime dependencies at all (the engine
     // ships zero).
-    "dev-dependencies-in-production": "off"
+    "dev-dependency-in-production": "off"
   }
 }
