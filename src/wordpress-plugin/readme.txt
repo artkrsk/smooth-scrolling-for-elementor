@@ -19,9 +19,13 @@ It works the moment you activate it — there's nothing to switch on. Tune the d
 
 Scrolling is powered by Lenis (MIT) by darkroom.engineering, compiled into the plugin's own bundle.
 
-= ✅ Used in Velum and Trigger themes =
+= ✅ Used in these themes =
 
-Velum, my portfolio theme for architects and studios, scrolls with this plugin. Trigger, my AJAX portfolio theme, installs it during setup and scrolls with it too. [Velum's page](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=smooth-scrolling-for-elementor) and [Trigger's page](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=smooth-scrolling-for-elementor) have live demos to try it.
+These portfolio themes scroll with this plugin. Each has a live demo:
+
+* **[Velum](https://artemsemkin.com/themes/velum/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=smooth-scrolling-for-elementor)**: for architects and interior designers
+* **[Trigger](https://artemsemkin.com/themes/trigger/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=smooth-scrolling-for-elementor)**: for photographers and filmmakers
+* **[Asli](https://artemsemkin.com/themes/asli/?utm_source=wordpress.org&utm_medium=referral&utm_campaign=smooth-scrolling-for-elementor)**: for photographers and creative studios
 
 = What it does =
 
